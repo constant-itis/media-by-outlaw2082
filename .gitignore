@@ -1,0 +1,45 @@
+# Zależności
+node_modules/
+
+# Wyniki budowania i wydania
+dist/
+release/
+release-portable/
+portable-build/
+portable-final/
+win-unpacked/
+*-unpacked/
+out/
+build/
+*.blockmap
+
+# Lokalne artefakty testowe
+tmp_test/
+.playwright-mcp/
+coverage/
+
+# Logi i pliki tymczasowe
+*.log
+electron_start.out
+electron_start.err
+*.tmp
+*.bak
+*.old
+
+# Konfiguracje lokalne i sekrety
+.env
+.env.*
+!.env.example
+
+# System operacyjny i IDE
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Lokalne narzędzia projektu
+.codex/
+
+# Robocze raporty audytowe
+audyt.md
+raport.md

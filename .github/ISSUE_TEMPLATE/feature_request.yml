@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose an improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: User problem }
+  - type: textarea
+    id: solution
+    attributes: { label: Proposed solution }
+  - type: textarea
+    id: alternatives
+    attributes: { label: Alternatives considered }
+  - type: textarea
+    id: workflow
+    attributes: { label: Example workflow }
+  - type: textarea
+    id: ui
+    attributes: { label: UI impact }
+  - type: textarea
+    id: ffmpeg
+    attributes: { label: FFmpeg impact }
+  - type: textarea
+    id: context
+    attributes: { label: Additional context }

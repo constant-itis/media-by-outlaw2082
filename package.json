@@ -1,0 +1,80 @@
+{
+  "name": "media-by-outlaw2082",
+  "version": "1.0.0",
+  "description": "Portable media processing app.",
+  "author": "Outlaw2082",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "lint": "eslint .",
+    "test:layout": "electron . --layout-smoke",
+    "test:security": "node --test tests/security/*.test.cjs",
+    "test": "npm run test:security",
+    "verify:release": "node scripts/verify-release-compliance.cjs",
+    "clean:portable": "node scripts/clean-portable.cjs",
+    "build:portable": "npm run clean:portable && electron-builder --win portable && node scripts/prepare-portable-release.cjs",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build:portable"
+  },
+  "build": {
+    "appId": "com.outlaw2082.media",
+    "productName": "Media by Outlaw 2082",
+    "artifactName": "Media by Outlaw2082.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build-resources"
+    },
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "index.html",
+      "style.css",
+      "ico.png",
+      "favicon.svg",
+      "package.json",
+      "!node_modules/ffmpeg-static/ffmpeg.exe",
+      "!node_modules/ffmpeg-ffprobe-static/ffmpeg.exe",
+      "!node_modules/ffmpeg-ffprobe-static/ffprobe.exe"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/ffmpeg-static/ffmpeg.exe",
+        "to": "bin/ffmpeg.exe"
+      },
+      {
+        "from": "node_modules/ffmpeg-ffprobe-static/ffprobe.exe",
+        "to": "bin/ffprobe.exe"
+      },
+      {
+        "from": "third_party/ffmpeg",
+        "to": "licenses/ffmpeg"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "licenses/THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "build-resources/app-icon.ico",
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.39.4",
+    "globals": "^16.4.0"
+  },
+  "dependencies": {
+    "cropperjs": "^1.6.2",
+    "ffmpeg-ffprobe-static": "^6.1.1",
+    "ffmpeg-static": "^5.3.0"
+  }
+}

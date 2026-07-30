@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible problem without private media.
+body:
+  - type: markdown
+    attributes:
+      value: Do not upload private multimedia or personal data. Use a safe reproducible sample.
+  - type: input
+    id: app_version
+    attributes: { label: Application version }
+  - type: input
+    id: windows_version
+    attributes: { label: Windows version }
+  - type: input
+    id: operation
+    attributes: { label: Operation }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected behavior }
+  - type: textarea
+    id: actual
+    attributes: { label: Actual behavior }
+  - type: textarea
+    id: reproduce
+    attributes: { label: Steps to reproduce }
+  - type: textarea
+    id: errors
+    attributes: { label: Error messages }
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I can reproduce this without sharing private media.

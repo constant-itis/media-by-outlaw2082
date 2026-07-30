@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'">
+  <title>Media by Outlaw2082</title>
+  <link rel="icon" href="./ico.png" type="image/png">
+  <link rel="stylesheet" href="./node_modules/cropperjs/dist/cropper.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <h1 class="brand">
+          <img class="brand__icon" src="./ico.png" alt="" aria-hidden="true">
+          <span data-i18n="app.name">Media by Outlaw2082</span>
+        </h1>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar panel">
+        <section class="panel-section">
+          <h2 class="panel-title" data-i18n="app.sidebar.categories">Kategorie</h2>
+          <div class="category-groups" id="category-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="panel card workspace-card">
+          <section class="workspace-block">
+            <div class="section-header">
+              <span class="section-icon">01</span>
+              <span data-i18n="files.sectionTitle">Pliki</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="btn-single-input" data-i18n="files.inputLabel">Pliki wejściowe</label>
+                <button id="btn-single-input" class="picker-button" type="button">
+                  <span id="single-input-label">Kliknij, aby wybrać pliki...</span>
+                </button>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label class="field-label" data-i18n="output.label">Folder wyjściowy</label>
+                  <label class="language-switch" for="language-select">
+                    <span class="language-switch__label" data-i18n="app.language.label">Język</span>
+                    <select id="language-select" class="language-switch__control" aria-label="Język" data-i18n-aria-label="app.language.label">
+                      <option value="pl" data-i18n="app.language.polish">Polski</option>
+                      <option value="en" data-i18n="app.language.english">English</option>
+                    </select>
+                  </label>
+                  <button
+                    id="params-help-btn"
+                    class="section-action-button section-action-button--icon"
+                    type="button"
+                    aria-label="Pokaż instrukcję tej zakładki"
+                    title="Pokaż instrukcję tej zakładki"
+                    data-i18n-aria-label="help.button"
+                    data-i18n-title="help.button"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M12 10.25v5"></path>
+                      <circle cx="12" cy="7.25" r="1"></circle>
+                    </svg>
+                  </button>
+                </div>
+                <button id="btn-output-dir" class="picker-button picker-button--secondary" type="button">
+                  <span id="output-dir-label">Kliknij, aby wybrać folder wyjściowy...</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section id="params-container" class="workspace-block is-hidden">
+            <div class="section-header section-header--inline">
+              <div>
+                <span class="section-icon">02</span>
+                <span id="op-label">Parametry operacji</span>
+              </div>
+              <div class="section-header-actions">
+                <label
+                  class="header-select-field"
+                  for="cpu-limit-select"
+                  title="100% oznacza pełną moc. Niższa wartość zmniejsza obciążenie komputera, ale wydłuża przetwarzanie."
+                  data-i18n-title="processing.cpuLimitHelp"
+                >
+                  <span class="header-select-field__label" data-i18n="processing.cpuLimitLabel">CPU limit</span>
+                  <select
+                    id="cpu-limit-select"
+                    class="header-select-field__control"
+                    aria-label="CPU limit"
+                    title="100% oznacza pełną moc. Niższa wartość zmniejsza obciążenie komputera, ale wydłuża przetwarzanie."
+                    data-i18n-aria-label="processing.cpuLimitLabel"
+                    data-i18n-title="processing.cpuLimitHelp"
+                  >
+                    <option value="100">100%</option>
+                    <option value="90">90%</option>
+                    <option value="80">80%</option>
+                    <option value="70">70%</option>
+                    <option value="60">60%</option>
+                    <option value="50">50%</option>
+                    <option value="40">40%</option>
+                    <option value="30">30%</option>
+                    <option value="20">20%</option>
+                    <option value="10">10%</option>
+                  </select>
+                </label>
+                <button id="params-reset-btn" class="section-action-button is-hidden" type="button" data-i18n="common.reset">Reset</button>
+              </div>
+            </div>
+            <div id="params-wrapper" class="form-grid"></div>
+          </section>
+
+          <section class="workspace-block workspace-block--grow">
+            <div class="section-header">
+              <span class="section-icon">03</span>
+              <span data-i18n="processing.sectionTitle">Uruchomienie</span>
+            </div>
+
+            <button id="start-btn" class="primary-button" type="button">
+              <span class="primary-button__glow"></span>
+              <span data-i18n="processing.startButton">Rozpocznij przetwarzanie</span>
+            </button>
+
+            <div id="progress-container" class="status-card">
+              <div class="status-head">
+                <div>
+                  <div class="status-label" data-i18n="status.label">Status</div>
+                  <div id="progress-status" class="status-value">Gotowe do pracy.</div>
+                </div>
+                <div id="progress-percent" class="status-percent">0%</div>
+              </div>
+              <div class="progress-track">
+                <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="status-slot">
+              <div id="status-success" class="status-success is-hidden">Sukces</div>
+
+              <div id="status-notice" class="status-notice is-hidden" role="alert" aria-live="polite">
+                <div id="status-notice-text"></div>
+                <div id="status-notice-editor" class="status-notice__editor is-hidden">
+                  <label class="status-notice__label" for="status-notice-input" data-i18n="status.renameLabel">Nowa nazwa pliku</label>
+                  <input id="status-notice-input" class="status-notice__input" type="text" placeholder="Podaj nową nazwę bez rozszerzenia" data-i18n-placeholder="status.renamePlaceholder">
+                </div>
+                <div id="status-notice-actions" class="status-notice__actions is-hidden">
+                  <button id="status-notice-cancel" class="notice-button notice-button--secondary" type="button">Anuluj</button>
+                  <button id="status-notice-confirm" class="notice-button" type="button">Kontynuuj</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-panel modal-panel--wide help-modal-panel">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" data-i18n="help.modalKicker">Instrukcja zakładki</div>
+          <h2 id="help-modal-title" class="modal-title">Instrukcja</h2>
+        </div>
+        <button id="help-modal-close" class="modal-icon-button" type="button" aria-label="Zamknij" data-i18n-aria-label="common.close">×</button>
+      </div>
+
+      <div id="help-modal-body" class="help-modal-body"></div>
+
+      <div class="modal-footer help-modal-footer">
+        <div id="help-modal-signature" class="modal-meta">Autor aplikacji: Outlaw2082</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="crop-queue-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="crop-queue-modal-title">
+    <div class="modal-panel crop-queue-modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" data-i18n="crop.queue.kicker">Kadrowanie zdjęć</div>
+          <h2 id="crop-queue-modal-title" class="modal-title" data-i18n="crop.queue.title">Kolejka kadrowania</h2>
+        </div>
+        <button id="crop-queue-modal-close" class="modal-icon-button" type="button" aria-label="Zamknij" data-i18n-aria-label="common.close">×</button>
+      </div>
+
+      <p id="crop-queue-modal-summary" class="modal-copy">Przygotuj kadry dla zdjęć wymagających dopasowania.</p>
+
+      <div id="crop-queue-list" class="crop-queue-list"></div>
+
+      <div class="crop-footer">
+        <div id="crop-queue-modal-meta" class="crop-meta">Wybierz zdjęcie do kadrowania</div>
+        <div class="modal-actions">
+          <button id="crop-queue-modal-close-secondary" class="notice-button notice-button--secondary" type="button" data-i18n="common.close">Zamknij</button>
+          <button id="crop-queue-crop-next" class="notice-button" type="button">Kadruj następne</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="crop-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title">
+    <div class="modal-panel crop-modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" data-i18n="crop.modal.kicker">Kadrowanie obrazu</div>
+          <h2 id="crop-modal-title" class="modal-title" data-i18n="crop.modal.title">Wybierz fragment zdjęcia</h2>
+        </div>
+        <button id="crop-modal-close" class="modal-icon-button" type="button" aria-label="Zamknij" data-i18n-aria-label="common.close">×</button>
+      </div>
+
+      <p id="crop-modal-description" class="modal-copy">
+        Przesuń zdjęcie albo zmień powiększenie, żeby ustawić finalny kadr.
+      </p>
+
+      <div class="crop-stage">
+        <img id="crop-modal-image" alt="Podgląd kadrowanego zdjęcia" data-i18n-alt="crop.imageAlt">
+      </div>
+
+      <div class="crop-footer">
+        <div id="crop-modal-meta" class="crop-meta">Docelowy kadr</div>
+        <div class="modal-actions">
+          <button id="crop-modal-cancel" class="notice-button notice-button--secondary" type="button" data-i18n="common.cancel">Anuluj</button>
+          <button id="crop-modal-confirm" class="notice-button" type="button">Zatwierdź kadr</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="metadata-cover-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="metadata-cover-modal-title">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" data-i18n="metadata.kicker">Podaj metadane</div>
+          <h2 id="metadata-cover-modal-title" class="modal-title" data-i18n="metadata.title">Metadane dla plików</h2>
+        </div>
+        <button id="metadata-cover-modal-close" class="modal-icon-button" type="button" aria-label="Zamknij" data-i18n-aria-label="common.close">×</button>
+      </div>
+
+      <p id="metadata-cover-modal-summary" class="modal-copy">Ustaw metadane, okładkę i nazwę wyjściową osobno dla każdego pliku. Puste pola zachowują oryginalne dane.</p>
+      <div id="metadata-cover-modal-error" class="modal-error is-hidden" role="alert"></div>
+
+      <div id="metadata-cover-list" class="metadata-cover-list"></div>
+
+      <div class="modal-footer">
+        <div class="modal-meta" data-i18n="metadata.footerNote">Nazwa pliku wyjściowego nie zmienia metadanych audio.</div>
+        <div class="modal-actions">
+          <button id="metadata-cover-modal-cancel" class="notice-button notice-button--secondary" type="button" data-i18n="common.cancel">Anuluj</button>
+          <button id="metadata-cover-modal-save" class="notice-button" type="button" data-i18n="common.continue">Kontynuuj</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/renderer.js"></script>
+</body>
+</html>
