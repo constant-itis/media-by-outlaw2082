@@ -20,9 +20,9 @@ The primary technical documentation is in English. A complete Polish version is 
 
 - Resize and convert images, crop to an aspect ratio, rotate/flip, apply black-and-white effects, and adjust sharpness or blur.
 
-## Screenshots
+## Screenshot
 
-Screenshots will be added before the first public release when suitable, publishable materials are available.
+![Media by Outlaw 2082 main window](docs/images/media-by-outlaw2082-main-window.png)
 
 ## Requirements
 
@@ -67,9 +67,11 @@ Bug reports and feature proposals are welcome. See [CONTRIBUTING.md](CONTRIBUTIN
 
 This project is licensed under GPL-3.0-or-later. Dependencies and bundled binaries retain their own licenses.
 
-## Current status
+## Project status
 
-The project is being prepared for its first public release. A complete test on a clean Windows installation is required before a release.
+Media by Outlaw 2082 v1.0.0 is a complete and working Windows application. The portable build has been tested and is regularly used by its author.
+
+Bug reports and feature suggestions are welcome through GitHub Issues. The project currently has no fixed public roadmap, and submitting a suggestion does not guarantee its implementation.
 
 ## Icon assets
 

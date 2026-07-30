@@ -20,9 +20,9 @@ Główna dokumentacja techniczna jest prowadzona po angielsku. Pełna wersja ang
 
 - Zmiana rozmiaru i konwersja obrazów, kadrowanie do proporcji, obrót/odbicie, efekty czarno-białe oraz regulacja ostrości i rozmycia.
 
-## Zrzuty ekranu
+## Zrzut ekranu
 
-Zrzuty ekranu zostaną dodane przed pierwszym publicznym wydaniem, gdy będą dostępne materiały nadające się do publikacji.
+![Główne okno Media by Outlaw 2082](docs/images/media-by-outlaw2082-main-window.png)
 
 ## Wymagania
 
@@ -67,9 +67,11 @@ Zgłoszenia błędów i propozycje funkcji są mile widziane. Zobacz [CONTRIBUTI
 
 Projekt jest licencjonowany na GPL-3.0-or-later. Zależności i dołączone binaria zachowują własne licencje.
 
-## Aktualny status
+## Status projektu
 
-Projekt jest przygotowywany do pierwszego publicznego wydania. Przed wydaniem wymagany jest pełny test na czystej instalacji Windows.
+Media by Outlaw 2082 v1.0.0 jest ukończoną i działającą aplikacją dla systemu Windows. Wersja portable została przetestowana i jest regularnie używana przez autora.
+
+Zgłoszenia błędów i propozycje nowych funkcji są mile widziane poprzez GitHub Issues. Projekt nie ma obecnie sztywnej publicznej roadmapy, a przesłanie propozycji nie oznacza gwarancji jej realizacji.
 
 ## Ikony aplikacji
 
