@@ -2167,7 +2167,9 @@ function buildImageSharpnessArgs(inputPath, outputPath, params = {}) {
   const blurPercent = clamp(Number(params.blurStrength) || 0, 0, 100);
   const sharpenPercent = clamp(Number(params.sharpenAmount) || 0, 0, 100);
   const blurStrength = (blurPercent / 100) * 40;
-  const sharpenAmount = (sharpenPercent / 100) * 20;
+  // ffmpeg's unsharp luma_amount is valid only in [-2, 5]; it errors (not clamps)
+  // outside that range, so map 0-100% to 0-5 rather than 0-20.
+  const sharpenAmount = (sharpenPercent / 100) * 5;
   const filters = [];
 
   if (Number.isFinite(blurStrength) && blurStrength > 0) {
