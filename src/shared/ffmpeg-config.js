@@ -2131,7 +2131,8 @@ function buildRotateArgs(inputPath, outputPath, rotation, reencodeVideo) {
     none: null,
     cw: "transpose=1",
     ccw: "transpose=2",
-    "180": "hflip,vflip"
+    "180": "hflip,vflip",
+    mirror: "hflip"
   }[rotation] || null;
 
   return filter
@@ -2144,7 +2145,8 @@ function getRotationFilter(rotation) {
     none: null,
     cw: "transpose=1",
     ccw: "transpose=2",
-    "180": "hflip,vflip"
+    "180": "hflip,vflip",
+    mirror: "hflip"
   }[rotation] || null;
 }
 
