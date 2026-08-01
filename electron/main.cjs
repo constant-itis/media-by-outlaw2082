@@ -503,6 +503,11 @@ function validateBatchPayload(payload) {
   }
 }
 
+// Packaged ffmpeg/ffprobe binaries carry a ".exe" suffix on Windows only, and
+// the ffmpeg null sink is "NUL" on Windows but "/dev/null" elsewhere.
+const TOOL_BINARY_EXTENSION = process.platform === "win32" ? ".exe" : "";
+const NULL_DEVICE = process.platform === "win32" ? "NUL" : "/dev/null";
+
 function resolveFfmpegPath(language = "pl") {
   if (!ffmpegPathFromPackage) {
     throw new Error(tMain(language, "main.errors.processingModuleMissing"));
@@ -512,7 +517,7 @@ function resolveFfmpegPath(language = "pl") {
     return ffmpegPathFromPackage;
   }
 
-  return resolvePackagedToolPath("ffmpeg.exe", "ffmpeg-static", ffmpegPathFromPackage);
+  return resolvePackagedToolPath(`ffmpeg${TOOL_BINARY_EXTENSION}`, "ffmpeg-static", ffmpegPathFromPackage);
 }
 
 function resolveFfprobePath(language = "pl") {
@@ -525,7 +530,7 @@ function resolveFfprobePath(language = "pl") {
     return ffprobePathFromPackage;
   }
 
-  return resolvePackagedToolPath("ffprobe.exe", "ffmpeg-ffprobe-static", ffprobePathFromPackage);
+  return resolvePackagedToolPath(`ffprobe${TOOL_BINARY_EXTENSION}`, "ffmpeg-ffprobe-static", ffprobePathFromPackage);
 }
 
 function resolvePackagedToolPath(binaryName, packageDir, packagePath) {
@@ -705,7 +710,7 @@ async function analyzeAudioStreamActivity(ffmpegPath, globalArgs, inputPath, str
     "-vn",
     "-af", "volumedetect",
     "-f", "null",
-    "NUL"
+    NULL_DEVICE
   ], language);
   const maxVolumeDb = parseMaxVolumeDb(stderr);
   const hasAudibleSignal = Number.isFinite(maxVolumeDb) && maxVolumeDb > SILENT_AUDIO_MAX_VOLUME_DB;
